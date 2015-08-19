@@ -2,8 +2,11 @@
 
 For myChembl see [http://localhost](http://localhost)
 
-Knime can be started from the Start menu >> Accessories sub menu or from a terminal by executing `knime`.
+Knime can be started from
+* from the desktop or
+* from the Start menu >> Education sub menu or 
+* from a terminal by executing `knime`.
 
 Fpocket and friends is installed in `/usr/local/bin`.
 
-This is a wiki can be edited at https://github.com/NLeSC/Chemical-Analytics-Platform/wiki
+This is a wiki can be edited at [https://github.com/NLeSC/Chemical-Analytics-Platform/wiki](https://github.com/NLeSC/Chemical-Analytics-Platform/wiki)
