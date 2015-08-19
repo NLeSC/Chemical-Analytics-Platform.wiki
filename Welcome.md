@@ -1,8 +1,8 @@
 # Welcome to the Chemical Analytics Platform
 
-For myChembl see http://localhost
+For myChembl see [http://localhost](http://localhost)
 
-Knime can be started by from the Start menu >> Accessories sub menu or from a termninal by executing `knime`.
+Knime can be started from the Start menu >> Accessories sub menu or from a terminal by executing `knime`.
 
 Fpocket and friends is installed in `/usr/local/bin`.
 
