@@ -8,6 +8,10 @@ Cheatsheet
 - [Locations & Links](#locations-links)
 - [Applications](#applications)
 - [Chembl database tables](#chembl-database-tables)
+- [Upgrading](#upgrading)
+	- [Performing a self upgrade](#performing-a-self-upgrade)
+	- [Replacing VM](#replacing-vm)
+
 <!-- /TOC -->
 
 # Accounts
@@ -57,3 +61,28 @@ Additional tables:
 
 * **mols_rdkit** - contains the ChEMBL molecules RDKit representation in the column named 'm'.
 * **fps_rdkit** - contains six fingerprint representations of the ChEMBL molecules created using RDKit.
+
+# Upgrading
+
+The VM can be upgraded in 2 ways.
+
+## Performing a self upgrade
+
+By running following command in a terminal inside the VM:
+
+```
+sudo upgrade_cap
+```
+
+This will run the latest provision scripts.
+
+## Replacing VM
+
+Destroying the current one and downloading a new one. By running following commands in vagrant prompt:
+
+```
+vagrant destroy
+vagrant box update --box nlesc/chemical-analytics-platform
+vagrant up
+```
+
