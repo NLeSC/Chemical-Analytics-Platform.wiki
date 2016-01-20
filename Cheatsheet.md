@@ -7,6 +7,8 @@ Cheatsheet
 	- [Database account](#database-account)
 - [Locations & Links](#locations-links)
 - [Applications](#applications)
+    - [RDkit](#RDkit)
+    - [Camb](#Camb)
 - [Chembl database tables](#chembl-database-tables)
 - [Upgrading](#upgrading)
 	- [Performing a self upgrade](#performing-a-self-upgrade)
@@ -25,9 +27,9 @@ User has sudo rights.
 
 ## Database account
 
-* **Username** - mychembl
-* **Password** - read
-* **Database** - chembl_20
+* **Username** - vagrant
+* **Password** - no password set
+* **Database** - vagrant
 * **Hostname** - localhost
 * **Port** - 5432
 * **Schema** - public
@@ -38,29 +40,36 @@ User has sudo rights.
     * **Inside virtual machine** - /vagrant
     * **Outside virtual machine** - folder with Vagrantfile
 * **Wiki** - [http://localhost:4567/Welcome](http://localhost:4567/Welcome)
-* **myChembl launchpad** - [http://localhost](http://localhost)
-* **phpPgAdmin** - [http://localhost/phppgadmin](http://localhost/phppgadmin)
-    * **Username** - mychembl
-    * **Password** - read
-* **iPython Notebooks** - [http://localhost:9612](http://localhost:9612)
 
 # Applications
 
 Commands on terminal command line to launch application.
 Most of the applications can also be found in the start menu under Education folder.
 
-* **Knime** - knime
-* **Fpocket** - fpocket
-* **Openbabel** - babel
-* **PyMOL** - pymol
+* **Fpocket** - fpocket, protein cavity detection, http://fpocket.sourceforge.net/
+* **Openbabel** - babel, converting chemical file formats, http://openbabel.org/
+* **PyMOL** - pymol, molecular visualization system, http://pymol.org/
+
+## RDkit
+
+RDkit (http://rdkit.org) has been installed with Python bindings and PostgreSQL cartridge. It can be used in Python scripts, Knime workflows or Postgresql tables.
+
+## Camb
+
+Camb (https://github.com/cambDI/camb) a chemistry aware model builder. Available as an R package.
 
 # Chembl database tables
 
-The virtual machine contains a copy of the Chembl database.
-Additional tables:
+The [https://www.ebi.ac.uk/chembldb/](Chembl) Postgresql database can be created in the virtual machine using the `chembl_create` script.
 
-* **mols_rdkit** - contains the ChEMBL molecules RDKit representation in the column named 'm'.
-* **fps_rdkit** - contains six fingerprint representations of the ChEMBL molecules created using RDKit.
+When the script is run:
+
+1. Downloads Chembl dump from EBI.
+2. Imports dump into Postgrsql.
+3. Creates rdkit tables with molecules (mols_rdkit) and fingerprints (fps_rdkit).
+3. Create db account `chembl` with password `chembl`.
+
+It takes several hours for the script to finish.
 
 # Upgrading
 
@@ -71,10 +80,10 @@ The VM can be upgraded in 2 ways.
 By running following command in a terminal inside the VM:
 
 ```
-sudo upgrade_cap
+sudo vagrant_upgrade
 ```
 
-This will run the latest provision scripts.
+This will run the latest provisioning scripts.
 
 ## Replacing VM
 
