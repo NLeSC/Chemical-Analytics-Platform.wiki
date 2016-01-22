@@ -85,6 +85,8 @@ sudo vagrant_upgrade
 
 This will run the latest provisioning scripts.
 
+Make sure there are no applications open, as the application or machine might need to be restarted.
+
 ## Replacing VM
 
 Destroying the current one and downloading a new one. By running following commands in vagrant prompt:
