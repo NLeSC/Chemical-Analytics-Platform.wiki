@@ -65,11 +65,15 @@ The [https://www.ebi.ac.uk/chembldb/](Chembl) Postgresql database can be created
 When the script is run:
 
 1. Downloads Chembl dump from EBI.
-2. Imports dump into Postgrsql.
+2. Imports dump into Postgresql.
 3. Creates rdkit tables with molecules (mols_rdkit) and fingerprints (fps_rdkit).
 3. Create db account `chembl` with password `chembl`.
 
 It takes several hours for the script to finish.
+Connect to database on the command line using (replace &lt;chembl version&gt; with version printed by script):
+```
+PGPASSWORD=chembl psql -h localhost -U chembl chembl_<chembl version>
+```
 
 # Upgrading
 
