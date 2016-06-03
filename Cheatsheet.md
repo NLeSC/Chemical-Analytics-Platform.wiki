@@ -60,7 +60,10 @@ Camb (https://github.com/cambDI/camb) a chemistry aware model builder. Available
 
 # Chembl database tables
 
-The [https://www.ebi.ac.uk/chembldb/](Chembl) Postgresql database can be created in the virtual machine using the `chembl_create` script.
+The [Chembl](https://www.ebi.ac.uk/chembldb/) Postgresql database can be created in the virtual machine by running the following script:
+```
+chembldb_create <chembl_version>
+```
 
 When the script is run:
 
