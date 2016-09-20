@@ -96,11 +96,14 @@ Make sure there are no applications open, as the application or machine might ne
 
 ## Replacing VM
 
-Destroying the current one and downloading a new one. By running following commands in vagrant prompt:
+Destroying the current one and downloading a new one. 
+The VM can be replaced by running the following commands in a vagrant prompt:
 
 ```
+# In a terminal go to the directory in which you ran `vagrant up` previously, the directory should contain a file called `Vagrantfile`.
 vagrant destroy
 vagrant box update --box nlesc/chemical-analytics-platform
 vagrant up
 ```
 
+Note! The `vagrant destroy` command will remove the Virtual Machine, including any changes that where made inside of it, but will keep the contents of the directory with the file called `Vagrantfile`.
